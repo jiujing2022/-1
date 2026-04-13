@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koichi Sakai | Infrastructure Engineer & Technical Consultant</title>
+    
+    <!-- Google Fonts: Inter, Noto Sans JP, Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;600;800&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CSS Variables (Cyber & Minimal Dark)
+           ========================================================================== */
+        :root {
+            /* Colors */
+            --bg-main: #0a0a0a;     /* Deep Black */
+            --bg-sub: #111111;      /* Slightly Lighter Black */
+            --bg-card: #161616;     /* Card Background */
+            --text-main: #e2e8f0;   /* Slate White */
+            --text-muted: #8892b0;  /* Blue Gray */
+            --accent-green: #10b981;/* Emerald Green (Success, Execution) */
+            --accent-blue: #3b82f6; /* Deep Blue (Cloud, SaaS) */
+            
+            /* Typography */
+            --font-main: 'Inter', 'Noto Sans JP', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            
+            /* Easing */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           Reset & Base
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-weight: 300;
+            line-height: 1.7;
+            font-feature-settings: "palt";
+            letter-spacing: 0.06em;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        ul { list-style: none; }
+
+        .font-mono { font-family: var(--font-mono); }
+        .text-green { color: var(--accent-green); }
+        .text-blue { color: var(--accent-blue); }
+        .text-muted { color: var(--text-muted); }
+
+        /* ==========================================================================
+           Layout & Utility
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5vw;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-title::before {
+            content: '>';
+            color: var(--accent-green);
+            font-family: var(--font-mono);
+        }
+
+        .btn-terminal {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: all 0.3s var(--ease-out-expo);
+            cursor: pointer;
+            background: transparent;
+            margin-top: 2rem;
+        }
+
+        .btn-terminal:hover {
+            background: rgba(16, 185, 129, 0.15);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Animation Classes */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           Header & Nav
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: background 0.4s ease, padding 0.4s ease;
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5vw;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .nav-links a span {
+            color: var(--accent-green);
+            margin-right: 0.3rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 101;
+        }
+        .hamburger span {
+            width: 30px;
+            height: 1px;
+            background: var(--text-main);
+            transition: 0.3s;
+        }
+
+        /* ==========================================================================
+           Hero Section
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label-wrap {
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            min-height: 1.5rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2rem;
+            background-color: var(--accent-green);
+            margin-left: 5px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 40px rgba(255,255,255,0.05);
+        }
+
+        .hero-copy {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ==========================================================================
+           Experience Section (Timeline)
+           ========================================================================== */
+        .experience-section {
+            background-color: var(--bg-sub);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            max-width: 900px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem; /* center on border */
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-sub);
+            border: 2px solid var(--accent-blue);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .time-date {
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .time-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+        }
+
+        .time-company {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .time-company::before {
+            content: '@';
+            font-family: var(--font-mono);
+            color: var(--accent-blue);
+        }
+
+        .time-desc {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 4px;
+        }
+
+        /* ==========================================================================
+           Skills Section (Code-like Grid)
+           ========================================================================== */
+        .skills-section {
+            background-color: var(--bg-main);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2.5rem 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .code-brace {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .skill-title {
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-title::before { content: '"'; }
+        .skill-title::after { content: '": ['; color: var(--text-muted); }
+
+        .skill-list {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-list li {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: '"';
+            color: var(--text-muted);
+        }
+        .skill-list li::after {
+            content: '",';
+            color: var(--text-muted);
+        }
+        .skill-list li:last-child::after {
+            content: '"';
+        }
+
+        .code-brace-close {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================================================
+           About Section (3 Column Cards)
+           ========================================================================== */
+        .about-section {
+            background-color: var(--bg-sub);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: var(--bg-main);
+            padding: 3rem 2rem;
+            border-top: 2px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            border-top-color: var(--accent-blue);
+            background: #0d0d0d;
+        }
+
+        .about-num {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .about-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* ==========================================================================
+           Contact Section
+           ========================================================================== */
+        .contact-section {
+            background-color: var(--bg-main);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+        }
+
+        .contact-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .contact-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            max-width: 600px;
+        }
+
+        .mail-link {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--accent-green);
+            position: relative;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .mail-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent-green);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .mail-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* ==========================================================================
+           Footer
+           ========================================================================== */
+        footer {
+            background-color: #050505;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-copy {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        /* ==========================================================================
+           Media Queries
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-main);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: right 0.5s var(--ease-out-expo);
+                z-index: 100;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            .timeline {
+                padding-left: 1rem;
+            }
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+            .timeline-item::before {
+                left: -1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo font-mono">~/koichi-sakai$</a>
+        <nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#experience"><span>01.</span>Experience</a></li>
+                <li><a href="#skills"><span>02.</span>Skills</a></li>
+                <li><a href="#about"><span>03.</span>About</a></li>
+                <li><a href="#contact"><span>04.</span>Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- SVG Particle Background (Handled by JS) -->
+        <svg id="hero-canvas"></svg>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label-wrap font-mono">
+                    <span id="typewriter"></span><span class="cursor"></span>
+                </div>
+                <h1 class="hero-title fade-up is-visible" style="transition-delay: 0.2s;">
+                    Koichi<br>Sakai
+                </h1>
+                <p class="hero-copy fade-up is-visible" style="transition-delay: 0.4s;">
+                    ITインフラの最適化とSaaSの価値最大化で、ビジネスの成長を駆動する。
+                </p>
+                <div class="fade-up is-visible" style="transition-delay: 0.6s;">
+                    <a href="#experience" class="btn-terminal">./view_experience.sh</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Timeline) -->
+    <section class="experience-section section-padding" id="experience">
+        <div class="container">
+            <h2 class="section-title fade-up">Experience</h2>
+            
+            <div class="timeline">
+                
+                <!-- Item 1 -->
+                <div class="timeline-item fade-up">
+                    <div class="time-date font-mono">2026.02 - Present</div>
+                    <h3 class="time-title">Technical Consultant</h3>
+                    <div class="time-company">アドビ株式会社</div>
+                    <div class="time-desc">
+                        エンタープライズ顧客向け技術支援および導入コンサルティング。Admin Consoleを用いたオンボーディング、ライセンス展開、SSO構築等のID管理の実装支援を実施。技術的な要件定義から実装支援まで伴走し、チームのナレッジ蓄積・技術力底上げにも寄与。
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="timeline-item fade-up">
+                    <div class="time-date font-mono">2025.10 - 2025.12</div>
+                    <h3 class="time-title">Migration Leader</h3>
+                    <div class="time-company">日本ビジネスシステムズ株式会社</div>
+                    <div class="time-desc">
+                        1000名規模のMicrosoft 365テナント分離・移行プロジェクトを運用移行リーダーとして主導。要件定義、移行計画検証、手順書策定、ハイパーケアまでを担当。ゼロベースからアカウント管理プロセスを標準化し、想定問い合わせ数を20%以下に抑制し顧客満足度を維持。
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="timeline-item fade-up">
+                    <div class="time-date font-mono">2023.12 - 2025.03</div>
+                    <h3 class="time-title">BtoB Technical Support</h3>
+                    <div class="time-company">アルティウスリンク株式会社</div>
+                    <div class="time-desc">
+                        Microsoft 365全般の技術サポートおよび環境構築。Intuneを用いた端末管理やAzure ADのアクセス制御対応のほか、PowerShellを活用したアカウント管理・ログ取得の自動化スクリプト作成を実行。対応ナレッジの集約とマニュアル整備によりチームの品質均質化に貢献。
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (JSON-like Grid) -->
+    <section class="skills-section section-padding" id="skills">
+        <div class="container">
+            <h2 class="section-title fade-up">Technical Skills</h2>
+            
+            <div class="skills-grid">
+                
+                <!-- Category 1 -->
+                <div class="skill-card fade-up">
+                    <div class="code-brace font-mono">{</div>
+                    <h3 class="skill-title font-mono">Cloud & SaaS</h3>
+                    <ul class="skill-list font-mono">
+                        <li>Microsoft 365</li>
+                        <li>Entra ID (Azure AD)</li>
+                        <li>Microsoft Intune</li>
+                        <li>Adobe Admin Console</li>
+                    </ul>
+                    <div class="code-brace-close font-mono">},</div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="skill-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="code-brace font-mono">{</div>
+                    <h3 class="skill-title font-mono">Infrastructure & NW</h3>
+                    <ul class="skill-list font-mono">
+                        <li>Windows Server</li>
+                        <li>Linux (LPIC)</li>
+                        <li>TCP/IP</li>
+                        <li>Cisco L2/L3</li>
+                        <li>OSPF</li>
+                    </ul>
+                    <div class="code-brace-close font-mono">},</div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="skill-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="code-brace font-mono">{</div>
+                    <h3 class="skill-title font-mono">Automation & Dev</h3>
+                    <ul class="skill-list font-mono">
+                        <li>PowerShell</li>
+                        <li>Python</li>
+                        <li>Java (Servlet/JSP)</li>
+                        <li>AWS / Terraform <span style="color:#64748b; font-size:0.8em;">/* Learning */</span></li>
+                    </ul>
+                    <div class="code-brace-close font-mono">},</div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="skill-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="code-brace font-mono">{</div>
+                    <h3 class="skill-title font-mono">Business & Mgmt</h3>
+                    <ul class="skill-list font-mono">
+                        <li>要件定義</li>
+                        <li>移行計画策定</li>
+                        <li>ステークホルダー調整</li>
+                        <li>業務プロセス標準化</li>
+                    </ul>
+                    <div class="code-brace-close font-mono">}</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <h2 class="section-title fade-up">About Me</h2>
+            
+            <div class="about-grid">
+                <!-- Point 1 -->
+                <div class="about-card fade-up">
+                    <div class="about-num font-mono">01.</div>
+                    <h3 class="about-title">SaaS製品の深い理解に基づく技術提案力</h3>
+                    <p class="about-desc">Microsoft 365やAdobe等のSaaS製品導入・移行プロジェクトを多数経験。技術的な制約と顧客要望を整合させ、「Identity統合による管理工数削減」など具体的な価値を言語化してステークホルダーとの合意形成を図ります。</p>
+                </div>
+                
+                <!-- Point 2 -->
+                <div class="about-card fade-up" style="transition-delay: 0.15s;">
+                    <div class="about-num font-mono">02.</div>
+                    <h3 class="about-title">業務プロセスの標準化・自動化への貢献</h3>
+                    <p class="about-desc">13年以上のサポート・コンサル経験を通じ、属人化を解消する仕組みづくりを推進。PowerShellを用いた自動化や、ゼロベースからの運用フロー標準化により、業務効率と品質の大幅な向上を実現します。</p>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="about-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="about-num font-mono">03.</div>
+                    <h3 class="about-title">リモート環境下での自律と継続的学習</h3>
+                    <p class="about-desc">フルリモート環境下でもチャットやWeb会議を駆使し、円滑な調整を実現。また、Java/PythonのプログラミングやAWS/Terraform等のIaC領域を自律的に学習し、インフラエンジニアとしてのスキル拡張に継続的に取り組んでいます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container fade-up">
+            <h2 class="contact-title">Initiate Connection</h2>
+            <p class="contact-sub">プロジェクトのご相談やSaaS導入・技術支援について、お気軽にお問い合わせください。</p>
+            
+            <a href="mailto:superace2006turbo@yahoo.co.jp" class="mail-link font-mono">
+                superace2006turbo@yahoo.co.jp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-copy">© 2026 Koichi Sakai. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ==========================================================================
+            // 1. Header Scroll Effect & Mobile Menu
+            // ==========================================================================
+            const header = document.getElementById('header');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // ==========================================================================
+            // 2. Intersection Observer (Fade-up)
+            // ==========================================================================
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // ==========================================================================
+            // 3. Typewriter Animation (Hero)
+            // ==========================================================================
+            const textToType = "> Technical Consultant & Infrastructure Engineer_";
+            const typeElem = document.getElementById('typewriter');
+            let typeIndex = 0;
+
+            function typeWriter() {
+                if (typeIndex < textToType.length) {
+                    typeElem.innerHTML += textToType.charAt(typeIndex);
+                    typeIndex++;
+                    setTimeout(typeWriter, 50); // タイピング速度
+                }
+            }
+            
+            // ロード後少し待ってからタイピング開始
+            setTimeout(typeWriter, 800);
+
+
+            // ==========================================================================
+            // 4. SVG Particle Network with Packets (Cyber Theme)
+            // ==========================================================================
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svgContainer = document.getElementById('hero-canvas');
+            const numNodes = 40;
+            const nodes = [];
+            const packets = [];
+            
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            
+            // ノード間を繋ぐ基本の線
+            const linesPath = document.createElementNS(svgNS, "path");
+            linesPath.setAttribute('stroke', '#3b82f6');
+            linesPath.setAttribute('stroke-width', '0.5');
+            linesPath.setAttribute('fill', 'none');
+            linesPath.setAttribute('opacity', '0.2');
+            svgContainer.appendChild(linesPath);
+
+            window.addEventListener('resize', () => {
+                width = window.innerWidth;
+                height = window.innerHeight;
+            });
+
+            // ノードクラス
+            class Node {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    
+                    this.element = document.createElementNS(svgNS, "circle");
+                    this.element.setAttribute('r', 1.5);
+                    this.element.setAttribute('fill', '#3b82f6');
+                    this.element.setAttribute('opacity', 0.5);
+                    svgContainer.appendChild(this.element);
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                    
+                    this.element.setAttribute('cx', this.x);
+                    this.element.setAttribute('cy', this.y);
+                }
+            }
+
+            // パケットクラス (通信データ表現)
+            class Packet {
+                constructor(n1, n2) {
+                    this.n1 = n1;
+                    this.n2 = n2;
+                    this.progress = 0;
+                    this.speed = 0.01 + Math.random() * 0.02; // スピード乱数
+                    
+                    this.element = document.createElementNS(svgNS, "circle");
+                    this.element.setAttribute('r', 2.5);
+                    this.element.setAttribute('fill', '#10b981'); // ネオングリーン
+                    this.element.style.filter = "drop-shadow(0 0 4px #10b981)";
+                    svgContainer.appendChild(this.element);
+                }
+                update() {
+                    this.progress += this.speed;
+                    const curX = this.n1.x + (this.n2.x - this.n1.x) * this.progress;
+                    const curY = this.n1.y + (this.n2.y - this.n1.y) * this.progress;
+                    
+                    this.element.setAttribute('cx', curX);
+                    this.element.setAttribute('cy', curY);
+                    
+                    if (this.progress >= 1) {
+                        this.element.remove();
+                        return true; // 終了フラグ
+                    }
+                    return false;
+                }
+            }
+
+            // 初期化
+            for (let i = 0; i < numNodes; i++) {
+                nodes.push(new Node());
+            }
+
+            function animateNetwork() {
+                let dPath = "";
+                let activeConnections = [];
+
+                // ノードの更新と線の描画
+                for (let i = 0; i < nodes.length; i++) {
+                    nodes[i].update();
+                    
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 150) {
+                            dPath += `M ${nodes[i].x} ${nodes[i].y} L ${nodes[j].x} ${nodes[j].y} `;
+                            activeConnections.push({ n1: nodes[i], n2: nodes[j] });
+                        }
+                    }
+                }
+                linesPath.setAttribute('d', dPath);
+
+                // ランダムにパケット（データ）を生成
+                if (Math.random() < 0.05 && activeConnections.length > 0) {
+                    const conn = activeConnections[Math.floor(Math.random() * activeConnections.length)];
+                    packets.push(new Packet(conn.n1, conn.n2));
+                }
+
+                // パケットの更新
+                for (let i = packets.length - 1; i >= 0; i--) {
+                    const isDone = packets[i].update();
+                    if (isDone) {
+                        packets.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animateNetwork);
+            }
+
+            animateNetwork();
+
+        });
+    </script>
+</body>
+</html>
